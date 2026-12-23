@@ -1,0 +1,12 @@
+# NNUE hybrid candidate: tempo 70 plus PeSTO breakdown terms on top of the
+# NNUE score. Weights are percent of each term, fitted by residual regression
+# (build/hybrid_fit.py) on 8000 d12 positions against nets/nimbus_v17_kp768_e1.nnue.
+# Order: mat, pawns, passed, mobility, threats, king, positional.
+tempo 70
+hyb_mat -2
+hyb_pawns 8
+hyb_passed 34
+hyb_mobility 54
+hyb_threats 213
+hyb_king 65
+hyb_positional 29

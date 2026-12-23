@@ -1,0 +1,73 @@
+# Nimbus opening book
+# position (FEN without move counters) | move:weight ...
+
+r1bqkb1r/1pp1pppp/nn1p4/p3P3/P2P4/2N2N2/1PP2PPP/R1BQKB1R w KQkq - | c3e4:24
+r1bqkb1r/1ppppppp/nn6/p3P3/P2P4/2N2N2/1PP2PPP/R1BQKB1R b KQkq - | d7d6:24
+r1bqkb1r/1ppppppp/nn6/p3P3/P2P4/2N5/1PP2PPP/R1BQKBNR w KQkq - | g1f3:24
+r1bqkb1r/ppn1pppp/n1pp4/4P3/2PP4/2N2N2/PP3PPP/R1BQKB1R w KQkq - | f1e2:24
+r1bqkb1r/ppnppppp/n1p5/4P3/2PP4/2N2N2/PP3PPP/R1BQKB1R b KQkq - | d7d6:24 g7g6:23 d7d5:12
+r1bqkb1r/ppnppppp/n1p5/4P3/2PP4/2N5/PP3PPP/R1BQKBNR w KQkq - | g1f3:24
+r1bqkb1r/ppp1pppp/1nn5/4P3/2PP4/8/PP4PP/RNBQKBNR w KQkq - | c1e3:24
+rn1qkb1r/ppn1pppp/2p5/3pP3/2PP2b1/2N2N2/PP3PPP/R1BQKB1R w KQkq - | h2h3:24
+rn1qkb1r/ppn1pppp/2p5/3pPb2/2PP4/2N2N2/PP3PPP/R1BQKB1R w KQkq - | f3h4:24
+rn1qkb1r/ppp1pppp/1n1p4/4Pb2/2PP1P2/2N5/PP4PP/R1BQKBNR b KQkq - | d6e5:24 e7e6:24
+rn1qkb1r/ppp1pppp/1n1p4/4Pb2/2PP1P2/8/PP4PP/RNBQKBNR w KQkq - | b1c3:24
+rn1qkb1r/ppp1pppp/1n6/4Pb2/2PP4/8/PP4PP/RNBQKBNR w KQkq - | b1c3:24
+rn1qkb1r/ppp1pppp/1n6/4pb2/2PP1P2/2N5/PP4PP/R1BQKBNR w KQkq - | f4e5:24
+rn1qkb1r/ppp2ppp/1n1pp3/4Pb2/2PP1P2/2N5/PP4PP/R1BQKBNR w KQkq - | g1f3:24
+rnbqk2r/ppppbppp/4p3/3nP3/P2P4/3B1N2/1PP2PPP/RNBQK2R w KQkq - | c2c3:24
+rnbqkb1r/1p1ppppp/1np5/p3P3/P2P4/2N5/1PP2PPP/R1BQKBNR w KQkq - | c3e4:24
+rnbqkb1r/1p1ppppp/1np5/p3P3/P2PN3/8/1PP2PPP/R1BQKBNR b KQkq - | d7d6:24
+rnbqkb1r/1p2pppp/1npp4/p3P3/P2P4/2N2N2/1PP2PPP/R1BQKB1R w KQkq - | f1d3:24
+rnbqkb1r/1p2pppp/1npp4/p3P3/P2PN3/8/1PP2PPP/R1BQKBNR w KQkq - | f2f4:24
+rnbqkb1r/1pp1pp1p/1n1p2p1/p3P3/P2P4/2N2N2/1PP2PPP/R1BQKB1R w KQkq - | h2h4:24
+rnbqkb1r/1pp1pppp/1n1p4/p3P3/P2P4/2N2N2/1PP2PPP/R1BQKB1R b KQkq - | b8a6:24 g7g6:22 e7e6:7 c7c6:6
+rnbqkb1r/1pp1pppp/1n1p4/p3P3/P2P4/2N5/1PP2PPP/R1BQKBNR w KQkq - | g1f3:24
+rnbqkb1r/1pp2ppp/1n1pp3/p3P3/P2P4/2N2N2/1PP2PPP/R1BQKB1R w KQkq - | c3e4:24
+rnbqkb1r/1ppppppp/1n6/p3P3/P2P4/2N5/1PP2PPP/R1BQKBNR b KQkq - | d7d6:24 b8a6:13 c7c6:1
+rnbqkb1r/1ppppppp/1n6/p3P3/P2P4/8/1PP2PPP/RNBQKBNR w KQkq - | b1c3:24
+rnbqkb1r/pp1ppppp/2p5/3nP3/2PP4/8/PP3PPP/RNBQKBNR b KQkq - | d5c7:24
+rnbqkb1r/pp1ppppp/2p5/3nP3/3P4/8/PPP2PPP/RNBQKBNR w KQkq - | c2c4:24
+rnbqkb1r/pp1ppppp/2p5/3nP3/P2P4/2N2N2/1PP2PPP/R1BQKB1R b KQkq - | d7d6:24 d5c3:12
+rnbqkb1r/pp1ppppp/2p5/3nP3/P2P4/5N2/1PP2PPP/RNBQKB1R w KQkq - | b1c3:24
+rnbqkb1r/pp1ppppp/2p5/4P3/P2P4/2n2N2/1PP2PPP/R1BQKB1R w KQkq - | b2c3:24
+rnbqkb1r/pp2pppp/2pp4/3nP3/P1BP4/5N2/1PP2PPP/RNBQK2R w KQkq - | e1g1:24
+rnbqkb1r/pp2pppp/2pp4/3nP3/P2P4/2N2N2/1PP2PPP/R1BQKB1R w KQkq - | a4a5:24
+rnbqkb1r/ppn1pp1p/2p3p1/3pP3/2PP4/2N2N2/PP3PPP/R1BQKB1R w KQkq - | h2h4:24
+rnbqkb1r/ppn1pp1p/2pp2p1/4P3/2PP1P2/2N5/PP4PP/R1BQKBNR w KQkq - | g1f3:24
+rnbqkb1r/ppn1ppp1/2p4p/3pP3/2PP4/2N2N2/PP3PPP/R1BQKB1R w KQkq - | f1d3:24
+rnbqkb1r/ppn1pppp/2p5/3pP3/2PP4/2N2N2/PP3PPP/R1BQKB1R b KQkq - | c8f5:24 c8g4:24 g7g6:24 h7h6:2
+rnbqkb1r/ppn1pppp/2p5/3pP3/2PP4/2N5/PP3PPP/R1BQKBNR w KQkq d6 | g1f3:24
+rnbqkb1r/ppn1pppp/2pp4/4P3/2PP1P2/2N5/PP4PP/R1BQKBNR b KQkq - | g7g6:24
+rnbqkb1r/ppn1pppp/2pp4/4P3/2PP4/2N5/PP3PPP/R1BQKBNR w KQkq - | f2f4:24
+rnbqkb1r/ppnppp1p/2p3p1/4P3/2PP3P/2N5/PP3PP1/R1BQKBNR b KQkq - | h7h6:24 h7h5:5
+rnbqkb1r/ppnppp1p/2p3p1/4P3/2PP4/2N5/PP3PPP/R1BQKBNR w KQkq - | h2h4:24
+rnbqkb1r/ppnppppp/2p5/4P3/2PP4/2N5/PP3PPP/R1BQKBNR b KQkq - | d7d6:24 g7g6:10 d7d5:7 b8a6:2
+rnbqkb1r/ppnppppp/2p5/4P3/2PP4/8/PP3PPP/RNBQKBNR w KQkq - | b1c3:24
+rnbqkb1r/ppp1pppp/1n1p4/4P3/2PP1P2/8/PP4PP/RNBQKBNR b KQkq - | d6e5:24 c8f5:14
+rnbqkb1r/ppp1pppp/1n1p4/4P3/2PP4/8/PP3PPP/RNBQKBNR w KQkq - | f2f4:24
+rnbqkb1r/ppp1pppp/1n1p4/4P3/P2P4/8/1PP2PPP/RNBQKBNR w KQkq - | a4a5:24
+rnbqkb1r/ppp1pppp/1n1p4/P3P3/3P4/8/1PP2PPP/RNBQKBNR b KQkq - | b6d7:24
+rnbqkb1r/ppp1pppp/1n6/4P3/2PP4/8/PP4PP/RNBQKBNR b KQkq - | c8f5:24 b8c6:18
+rnbqkb1r/ppp1pppp/1n6/4p3/2PP1P2/8/PP4PP/RNBQKBNR w KQkq - | f4e5:24
+rnbqkb1r/ppp1pppp/3p4/3nP3/2PP4/8/PP3PPP/RNBQKBNR b KQkq - | d5b6:24
+rnbqkb1r/ppp1pppp/3p4/3nP3/3P4/8/PPP2PPP/RNBQKBNR w KQkq - | c2c4:24
+rnbqkb1r/ppp1pppp/3p4/3nP3/P1BP4/5N2/1PP2PPP/RNBQK2R b KQkq - | c7c6:24 e7e6:23
+rnbqkb1r/ppp1pppp/3p4/3nP3/P2P4/5N2/1PP2PPP/RNBQKB1R w KQkq - | f1c4:24
+rnbqkb1r/ppp2ppp/3pp3/3nP3/P1BP4/5N2/1PP2PPP/RNBQK2R w KQkq - | e1g1:24
+rnbqkb1r/ppp2ppp/3pp3/3nP3/P2P4/3B1N2/1PP2PPP/RNBQK2R w KQkq - | e1g1:24
+rnbqkb1r/pppnp1pp/3pp3/P7/3P4/8/1PP2PPP/RNBQKBNR w KQkq - | g1f3:24
+rnbqkb1r/pppnpppp/3p4/P3P3/3P4/8/1PP2PPP/RNBQKBNR w KQkq - | e5e6:24
+rnbqkb1r/pppnpppp/3pP3/P7/3P4/8/1PP2PPP/RNBQKBNR b KQkq - | f7e6:24
+rnbqkb1r/pppp1ppp/4p3/3nP3/P2P4/3B1N2/1PP2PPP/RNBQK2R b KQkq - | d7d6:24 f8e7:24
+rnbqkb1r/pppp1ppp/4p3/3nP3/P2P4/5N2/1PP2PPP/RNBQKB1R w KQkq - | f1d3:24
+rnbqkb1r/pppppppp/1n6/4P3/3P4/8/PPP2PPP/RNBQKBNR w KQkq - | a2a4:24
+rnbqkb1r/pppppppp/1n6/4P3/P2P4/8/1PP2PPP/RNBQKBNR b KQkq - | a7a5:24 d7d6:11 b6d5:9
+rnbqkb1r/pppppppp/5n2/4P3/8/8/PPPP1PPP/RNBQKBNR b KQkq - | f6d5:24
+rnbqkb1r/pppppppp/5n2/8/4P3/8/PPPP1PPP/RNBQKBNR w KQkq - | e4e5:24
+rnbqkb1r/pppppppp/8/3nP3/3P4/8/PPP2PPP/RNBQKBNR b KQkq - | d7d6:24 d5b6:6 c7c6:1
+rnbqkb1r/pppppppp/8/3nP3/8/8/PPPP1PPP/RNBQKBNR w KQkq - | d2d4:24
+rnbqkb1r/pppppppp/8/3nP3/P2P4/5N2/1PP2PPP/RNBQKB1R b KQkq - | e7e6:24 c7c6:22 d7d6:22 h7h6:1
+rnbqkb1r/pppppppp/8/3nP3/P2P4/8/1PP2PPP/RNBQKBNR w KQkq - | g1f3:24
+rnbqkbnr/pppppppp/8/8/4P3/8/PPPP1PPP/RNBQKBNR b KQkq - | g8f6:1
+rnbqkbnr/pppppppp/8/8/8/8/PPPPPPPP/RNBQKBNR w KQkq - | e2e4:24

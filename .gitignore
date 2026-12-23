@@ -1,0 +1,27 @@
+# Whitelist: everything not listed below stays out of the repository
+# (training data, nets, binaries, match logs, bot config/token, etc.)
+/*
+
+!/.gitignore
+!/LICENSE
+!/README.md
+!/build.sh
+!/Makefile
+!/src/
+!/tools/
+!/tests/
+!/books/
+!/params/
+
+# Only the generic match-report helpers from build/ (no binaries, logs, run scripts)
+!/build/
+build/*
+!build/match_csv.py
+!build/make_games_full.py
+
+# Python caches
+__pycache__/
+
+# Lichess bot integration is not part of this repository
+tools/install_lichess.py
+tools/lichess_review.py

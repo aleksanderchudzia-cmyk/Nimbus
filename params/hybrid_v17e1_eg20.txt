@@ -1,0 +1,12 @@
+# NNUE hybrid candidate (as hybrid_v17e1.txt) plus phase-dependent tempo:
+# full tempo 70 with all pieces, fading to 20 in the endgame.
+# Order: mat, pawns, passed, mobility, threats, king, positional.
+tempo 70
+tempo_eg 20
+hyb_mat -2
+hyb_pawns 8
+hyb_passed 34
+hyb_mobility 54
+hyb_threats 213
+hyb_king 65
+hyb_positional 29

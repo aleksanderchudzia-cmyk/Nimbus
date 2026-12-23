@@ -1,0 +1,2 @@
+# NNUE tempo bonus; matches PeSTO's shipped tempo (see eval_candidate.txt).
+tempo 70
