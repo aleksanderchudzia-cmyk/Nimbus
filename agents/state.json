@@ -3,12 +3,12 @@
  "champion": "nimbus-v4.0",
  "last_result": {
   "date": "2026-12-31",
-  "idea": "lmr-bad-captures-20261231",
-  "ab": "A 11.5/20 (57.5%), W7 L4 D9",
-  "sprt": "no decision, llr +0.14",
+  "idea": "futility-no-checks-20261231 (ostatni z 4 cykli; wczesniej: lmp-improving-scale, tt-no-shallow-overwrite, checkext-safe)",
+  "ab": "A 6/50 (47.0%), W6 L9 D35 (50 gier)",
+  "sprt": "no decision, llr -0.36",
   "verdict": "reject",
   "promote": false
  },
- "next_focus": "LMR/pruning na depth>=6 (bicia SEE<0) - retest z wieksza liczba gier; ewentualnie LMP skalowany przez improving.",
+ "next_focus": "Brak promocji w 4 cyklach (wszystko w granicach szumu ~47-48%). Kandydaci na kolejny tick: (1) test wielkosci okna aspiracji / glębsze LMR z weryfikacja, (2) retune eval params (eval_spsa_tuned) z pelnym A/B 100+ gier, (3) przeniesienie siatki NNUE na engine (poza tickiem). Rozwazyc wieksza liczbe gier (>=200) dla odroznienia malych zmian.",
  "note": "zespol agentow 24/7 przez GitHub; bot Lichess wylaczony"
 }

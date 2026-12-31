@@ -3,3 +3,7 @@
 {"ts": "2026-12-31T16:33:40Z", "role": "Tester", "msg": "A/B champion(A) vs change(B), 20 gier paired movetime 100ms book nimbus_book, SPRT H0 0 vs H1 +10: A 11.5/20 (57.5%), W7 L4 D9, llr +0.14 -> brak decyzji (max games)."}
 {"ts": "2026-12-31T16:33:40Z", "role": "Judge", "msg": "REJECT (no H1 accepted). Kod cofniety (git checkout), champion nimbus-v4.0 bez zmian. Sygnal lekko pozytywny (57.5% dla A) - mozliwy retest przy wiekszej liczbie gier."}
 {"ts": "2026-12-31T16:33:40Z", "role": "Scribe", "msg": "Tick 2026-12-31: idea lmr-bad-captures niepromowana; board/state zaktualizowane, main budowalny."}
+{"ts": "2026-12-31T18:53:00Z", "role": "Implementer", "msg": "Zmiana w src/search.cpp: futility nie tnie cichych szachow. Build OK, smoke depth8 -> e2e4."}
+{"ts": "2026-12-31T18:53:00Z", "role": "Tester", "msg": "A/B 50 gier paired movetime 80ms (limit czasu ticka): A 6W 9L 35D (47.0%), SPRT llr -0.36, bez decyzji."}
+{"ts": "2026-12-31T18:53:00Z", "role": "Judge", "msg": "REJECT (brak H1 accepted). Kod cofniety, champion nimbus-v4.0 bez zmian."}
+{"ts": "2026-12-31T18:53:00Z", "role": "Scribe", "msg": "Tick 2026-12-31 (4 cykle): odrzucone lmp-improving-scale, tt-no-shallow-overwrite, checkext-safe, futility-no-checks; brak promocji, main niezmieniony poza agents/."}
