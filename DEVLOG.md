@@ -36,3 +36,7 @@
 - Narada 6 wypowiedzi, proby: `capture-history` (capHist[attacker][to][victim] dla bic SEE>=0 w ordering) vs `king-attack pawns` (eval) vs retest mobility-area; wybrany capHist 5/5 (2 warunkowe, SEE>=0).
 - Weryfikacja depth 14 (OwnBook=false, 5 pozycji, champion nimbus-v4.2 vs B): suma nodes -8.1% (1992772 -> 1831168), ale 3/5 pozycji wiecej nodes, Kiwipete inny bestmove (e2a6 -> d5e6), score 46->63, 30->29, 81->88, -166->-130, 74->81.
 - A/B 50 gier paired movetime 80ms max-plies 160 book books/nimbus_book.txt, SPRT 0->5: A (nimbus-v4.2) 15W-7L-28D = 58.0%, B 42.0%, llr **+0.25** -> REJECT (prog llr <= -0.2 nie spelniony). Kod cofniety; champion pozostaje nimbus-v4.2.
+
+## 2026-12-31 (tick, cloud team, cykl 11, mini)
+- Narada 6 wypowiedzi, wybrany `king-attack-pawns` (King safety dolicza ataki wrogich pionow w strefe krola, waga 1; 1 linia w eval.cpp). Weryfikacja: startpos 10->10 cp, symetria 58/58, na 600 pozycjach ksiazki zmiana dotyka 0.3% pozycji (srednio -0.03 cp) — w otwarciu no-op.
+- A/B 50 gier paired movetime 80ms max-plies 160 book books/nimbus_book.txt, SPRT 0->5: A (nimbus-v4.2) 7W-9L-34D = 48.0%, B 52.0%, llr **-0.11** -> REJECT (prog llr <= -0.2 nie spelniony). Kod cofniety; champion pozostaje nimbus-v4.2.

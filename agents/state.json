@@ -3,12 +3,12 @@
  "champion": "nimbus-v4.2",
  "last_result": {
   "date": "2026-12-31",
-  "idea": "K1 mobility-area (cykl 9) PROMOTED; capture-history (cykl 10, mini) REJECTED",
-  "ab": "cykl 9: A 16W-24L-60D (46.0%), B 54.0% (100 gier); cykl 10: A(nimbus-v4.2) 15W-7L-28D (58.0%), B 42.0% (50 gier paired movetime 80 max-plies 160)",
-  "sprt": "cykl 9: no decision, llr -0.31 -> PROMOTE (prog llr <= -0.2); cykl 10: llr +0.25 -> REJECT",
-  "verdict": "promote",
+  "idea": "cykl 9 mobility-area PROMOTED; cykl 10 capture-history REJECTED; cykl 11 king-attack-pawns REJECTED",
+  "ab": "cykl 9: A 16W-24L-60D (46.0%), B 54.0% (100 gier); cykl 10: A 15W-7L-28D (58.0%) (50 gier); cykl 11: A 7W-9L-34D (48.0%), llr -0.11 (50 gier)",
+  "sprt": "cykl 9: llr -0.31 -> PROMOTE; cykl 10: llr +0.25 -> REJECT; cykl 11: llr -0.11 -> REJECT",
+  "verdict": "promote (cykl 9; cykle 10-11 reject)",
   "promote": true
  },
- "next_focus": "1) NNUE: jedyny realny duzy zysk (+50..+150); brak nets/*.nnue w repo -> trening poza tickiem. 2) RETEST mobility-area (nimbus-v4.2, llr -0.31) i threat-stm-only (v4.1, llr -0.27) przy 250-400 grach. 3) Kolejka: K5 safe-pawn-threats (0.015 zdarzenia/poz w otwarciu -> maly), K6 king-attack pawns (ataki pionow do strefy krola, wage 1), K4 tt-eval-reuse (+5..8% nps, 1:1 poprawny; tylko w paczce/wiekszym tescie). 4) Nie testowac orderingu bic (capHist: 50 gier 15W-7L na niekorzysc B), mikro-LMR ani qsearch-checks (nps) na 50-100 grach. 5) Konwencja: --nimbus = champion (A), 'W' = wygrana A, 'L' = wygrana B, llr ujemny = B (nowy) lepszy; promocja przy llr <= -0.2. Champion: nimbus-v4.2 = Threats/Hanging tylko stm + mobility-area.",
+ "next_focus": "1) NNUE: jedyny realny duzy zysk (+50..+150); brak nets/*.nnue w repo -> trening poza tickiem. 2) RETEST mobility-area (nimbus-v4.2, llr -0.31) i threat-stm-only (v4.1, llr -0.27) przy 250-400 grach. 3) Kolejka: K5 safe-pawn-threats (0.015 zdarzenia/poz w otwarciu -> maly), K4 tt-eval-reuse (+5..8% nps, 1:1 poprawny; tylko w paczce/wiekszym tescie). 4) Nie testowac na 50-100 grach: orderingu bic (capHist: 15W-7L na niekorzysc), king-attack-pawns (otwarcie no-op 0.3% pozycji, llr -0.11), mikro-LMR, qsearch-checks (nps), speedupow <10% nps (K4 llr -0.02). 5) Konwencja: --nimbus = champion (A), 'W' = wygrana A, 'L' = wygrana B, llr ujemny = B (nowy) lepszy; promocja przy llr <= -0.2. Champion: nimbus-v4.2 = Threats/Hanging tylko stm + mobility-area.",
  "note": "zespol agentow 24/7 przez GitHub; bot Lichess wylaczony"
 }
