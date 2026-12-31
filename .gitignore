@@ -13,6 +13,8 @@
 !/tests/
 !/books/
 !/params/
+!/deploy/
+!/agents/
 
 # Only the generic match-report helpers from build/ (no binaries, logs, run scripts)
 !/build/

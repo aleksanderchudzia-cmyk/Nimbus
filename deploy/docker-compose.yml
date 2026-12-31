@@ -1,0 +1,16 @@
+services:
+  nimbus:
+    build: .
+    image: nimbus-bot:latest
+    container_name: nimbus-bot
+    restart: unless-stopped
+    env_file: .env
+    volumes:
+      - nimbus-data:/app/nimbus-team
+      - nimbus-games:/app/bot-games
+    # Limit CPU if the VPS is small; leave commented for full use
+    # cpus: 2.0
+
+volumes:
+  nimbus-data:
+  nimbus-games:
