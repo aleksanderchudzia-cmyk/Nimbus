@@ -40,3 +40,9 @@
 ## 2026-12-31 (tick, cloud team, cykl 11, mini)
 - Narada 6 wypowiedzi, wybrany `king-attack-pawns` (King safety dolicza ataki wrogich pionow w strefe krola, waga 1; 1 linia w eval.cpp). Weryfikacja: startpos 10->10 cp, symetria 58/58, na 600 pozycjach ksiazki zmiana dotyka 0.3% pozycji (srednio -0.03 cp) — w otwarciu no-op.
 - A/B 50 gier paired movetime 80ms max-plies 160 book books/nimbus_book.txt, SPRT 0->5: A (nimbus-v4.2) 7W-9L-34D = 48.0%, B 52.0%, llr **-0.11** -> REJECT (prog llr <= -0.2 nie spelniony). Kod cofniety; champion pozostaje nimbus-v4.2.
+
+## 2026-12-31 (tick, cloud team, cykl 12, ostatni tick dnia)
+- Narada 10 wypowiedzi, 3 kandydaci: K1 `hanging-pawns` (eval), K2 `qsearch-delta` (search, nps), K3 `tempo 10->16` (wycofany przez Ideatora po krytyce). Glosowanie: K1 5/5 (1 warunkowe - waga 16/12, llr <= -0.2), K2 0/5 (zapas), K3 0/5.
+- Dane (Analyst): w `src/eval.cpp` blok Hanging liczy tylko N/B/R/Q - wolny pion nie jest liczony wcale. 400 pozycji ksiazki: wolny pion bity nasza figura 3.0%, luzne figury 1.0%. 221 pozycji poza ksiazka (self-play, ply>=16): wolny pion 14.5% vs luzne figury 4.5% (3.2x czesciej). Zmiana: `int np = popcount(pos.pieces(c, PAWN) & attackedByFoes & ~defended)` -> -np*16 mg / -12 eg (ataki N/B/R/Q, bez tensji pioniowej).
+- Weryfikacja: build + smoke OK, startpos 10->10 cp, 1.e4 e5 2.Nf3 d5: THREATS 0 -> +16 (pion e5), symetria 60/60, 300 pozycji ksiazki: zmiana w 4.7% pozycji, srednio +0.75 cp.
+- A/B 50 gier paired movetime 60ms max-plies 160 book books/nimbus_book.txt, SPRT 0->5: A (nimbus-v4.2) 9W-9L-32D = 50.0%, B 50.0%, llr **-0.01** -> REJECT (prog llr <= -0.2 nie spelniony). Kod cofniety; champion pozostaje nimbus-v4.2.
