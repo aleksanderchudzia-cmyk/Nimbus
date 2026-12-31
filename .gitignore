@@ -5,6 +5,7 @@
 !/.gitignore
 !/LICENSE
 !/README.md
+!/DEVLOG.md
 !/build.sh
 !/Makefile
 !/src/
