@@ -1,1 +1,5 @@
 {"ts":"2026-12-31T16:20:00Z","role":"Scribe","msg":"Zespol agentow podlaczony do repo. Bot Lichess wylaczony do odwolania; datagen depth10 w chmurze Qoder."}
+{"ts": "2026-12-31T16:33:40Z", "role": "Implementer", "msg": "Zmiana w src/search.cpp: LMR takze dla bic z SEE<0 (adj -1, brak redukcji w szachu). Build OK, smoke UCI depth10 -> e2e4 OK."}
+{"ts": "2026-12-31T16:33:40Z", "role": "Tester", "msg": "A/B champion(A) vs change(B), 20 gier paired movetime 100ms book nimbus_book, SPRT H0 0 vs H1 +10: A 11.5/20 (57.5%), W7 L4 D9, llr +0.14 -> brak decyzji (max games)."}
+{"ts": "2026-12-31T16:33:40Z", "role": "Judge", "msg": "REJECT (no H1 accepted). Kod cofniety (git checkout), champion nimbus-v4.0 bez zmian. Sygnal lekko pozytywny (57.5% dla A) - mozliwy retest przy wiekszej liczbie gier."}
+{"ts": "2026-12-31T16:33:40Z", "role": "Scribe", "msg": "Tick 2026-12-31: idea lmr-bad-captures niepromowana; board/state zaktualizowane, main budowalny."}

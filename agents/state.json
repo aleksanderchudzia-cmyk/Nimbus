@@ -1,1 +1,14 @@
-{"next_role":"analyst","champion":"nimbus-v4.0","note":"start zespolu agentow 24/7 przez GitHub"}
+{
+ "next_role": "analyst",
+ "champion": "nimbus-v4.0",
+ "last_result": {
+  "date": "2026-12-31",
+  "idea": "lmr-bad-captures-20261231",
+  "ab": "A 11.5/20 (57.5%), W7 L4 D9",
+  "sprt": "no decision, llr +0.14",
+  "verdict": "reject",
+  "promote": false
+ },
+ "next_focus": "LMR/pruning na depth>=6 (bicia SEE<0) - retest z wieksza liczba gier; ewentualnie LMP skalowany przez improving.",
+ "note": "zespol agentow 24/7 przez GitHub; bot Lichess wylaczony"
+}
