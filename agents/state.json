@@ -3,12 +3,12 @@
  "champion": "nimbus-v4.0",
  "last_result": {
   "date": "2026-12-31",
-  "idea": "futility-no-checks-20261231 (ostatni z 4 cykli; wczesniej: lmp-improving-scale, tt-no-shallow-overwrite, checkext-safe)",
-  "ab": "A 6/50 (47.0%), W6 L9 D35 (50 gier)",
-  "sprt": "no decision, llr -0.36",
+  "idea": "eval-profile-spsa-baked-20261231 (cykl 5; 13 wypowiedzi narady, glosowanie 4/5+1 warunkowo)",
+  "ab": "A 29/100 (56.5%), W29 L16 D55 (100 gier, paired, movetime 80)",
+  "sprt": "no decision, llr +0.74 (H1=+10); A=champion lepszy od B -> zmiana B ~-45 Elo",
   "verdict": "reject",
   "promote": false
  },
- "next_focus": "PRIORYTET na realny zysk (nie mikro-zmiany): 1) TREning NNUE i UseNNUE (najwiekszy zysk; poza tickiem, dane z chmury), 2) SPSA tuning parametrow search/eval (tools/spsa.py run --tune search/eval --iters 10 --games 100) - moze +10-30 Elo, 3) ksiazka otwarci: przebudowa/trim (make_book.py, trim_book_white_e4.py) i test z TC 3+0/10+0, 4) time management / Move Overhead pod Lichess blitz/bullet, 5) wieksze zmiany strukturalne w search (aspiracja, LMR, NMP) testowane SPRT na >=100 grach. Unikac zmian dajacych <3 Elo przy 50 grach (szum).",
+ "next_focus": "1) NNUE: jedyny realny duzy zysk (+50..150); w repo brak nets/*.nnue -> trening poza tickiem. 2) NIE reanimowac plikow z params/ z ery v3.x: eval_spsa_tuned okazal sie ~-45 Elo gorszy od wbudowanych domyslnych v4.0. 3) SPSA tylko swiezy, od obecnych domyslnych, z wlasnym A/B. 4) Testy z 70% remisow maja SE ~19 Elo na 100 gier -> brac tylko kandydatow z szacowanym efektem >=15-20 Elo albo zwiekszac liczbe gier. 5) Uwaga na konwencje: w komendzie z championem jako --nimbus (A), 'H1 accepted (A stronger)' = champion lepszy; promocja zmiany B wymaga llr <= -2.94 (B stronger). 6) Dalsze opcje: wieksze zmiany strukturalne search (nie mikro), time management testowac tylko z --tc, book tylko z jawna roznica plikow.",
  "note": "zespol agentow 24/7 przez GitHub; bot Lichess wylaczony"
 }
