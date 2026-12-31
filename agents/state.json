@@ -3,12 +3,12 @@
  "champion": "nimbus-v4.0",
  "last_result": {
   "date": "2026-12-31",
-  "idea": "eval-profile-spsa-baked-20261231 (cykl 5; 13 wypowiedzi narady, glosowanie 4/5+1 warunkowo)",
-  "ab": "A 29/100 (56.5%), W29 L16 D55 (100 gier, paired, movetime 80)",
-  "sprt": "no decision, llr +0.74 (H1=+10); A=champion lepszy od B -> zmiana B ~-45 Elo",
+  "idea": "lmr-improving-killers (cykl 6, po reject eval-profile-spsa-baked w cyklu 5)",
+  "ab": "A 18/100 (52.5%), W18 L13 D69 (100 gier, paired, movetime 80)",
+  "sprt": "no decision, llr +0.33 (H1=+10)",
   "verdict": "reject",
   "promote": false
  },
- "next_focus": "1) NNUE: jedyny realny duzy zysk (+50..150); w repo brak nets/*.nnue -> trening poza tickiem. 2) NIE reanimowac plikow z params/ z ery v3.x: eval_spsa_tuned okazal sie ~-45 Elo gorszy od wbudowanych domyslnych v4.0. 3) SPSA tylko swiezy, od obecnych domyslnych, z wlasnym A/B. 4) Testy z 70% remisow maja SE ~19 Elo na 100 gier -> brac tylko kandydatow z szacowanym efektem >=15-20 Elo albo zwiekszac liczbe gier. 5) Uwaga na konwencje: w komendzie z championem jako --nimbus (A), 'H1 accepted (A stronger)' = champion lepszy; promocja zmiany B wymaga llr <= -2.94 (B stronger). 6) Dalsze opcje: wieksze zmiany strukturalne search (nie mikro), time management testowac tylko z --tc, book tylko z jawna roznica plikow.",
+ "next_focus": "1) NNUE: jedyny realny duzy zysk (+50..150); brak nets/*.nnue w repo -> trening poza tickiem (chmura). 2) Nie testowac mikro-zmian LMR na 100 grach: 69-70% remisow => SE ~19 Elo. 3) Nie reanimowac params/ z ery v3.x: eval_spsa_tuned okazal sie ~-45 Elo gorszy od domyslnych. 4) Wieksze zmiany strukturalne (aspiracja/NMP/SEE na szersza skale) lub book z jawna roznica plikow; TM testowac tylko z --tc. 5) Konwencja w poleceniu testu: --nimbus to champion (A), llr dodatni = champion lepszy; promocja zmiany B wymaga llr <= -2.94 (czyli B statystycznie lepsze).",
  "note": "zespol agentow 24/7 przez GitHub; bot Lichess wylaczony"
 }
