@@ -16,6 +16,12 @@ while true; do
   REMOTE=$(git rev-parse origin/main)
   if [ "$LOCAL" = "$REMOTE" ]; then continue; fi
   echo "$(date -u +%FT%TZ) new commit $LOCAL -> $REMOTE" >> "$LOG"
+  CHANGED=$(git diff --name-only "$LOCAL" "$REMOTE" 2>/dev/null || echo "")
+  if ! echo "$CHANGED" | grep -qE '^(src/|books/|params/|build\.sh|Makefile|tools/|tests/)'; then
+    git pull -q --ff-only origin main >>"$LOG" 2>&1 || true
+    echo "$(date -u +%FT%TZ) docs-only change; pulled without rebuild" >> "$LOG"
+    continue
+  fi
   if ! git pull -q --ff-only origin main >>"$LOG" 2>&1; then
     echo "$(date -u +%FT%TZ) pull failed (dirty tree?)" >> "$LOG"
     git reset -q --hard "$LOCAL" || true
