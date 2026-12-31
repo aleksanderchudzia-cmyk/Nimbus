@@ -19,3 +19,8 @@
 - Weryfikacja: eval tej pozycji -44 -> +10 cp; symetria kolorow 60/60 lustrzanych pozycji; na 400 krawedziach ksiazki zmiana THREAT srednio +2.9 cp (9% >= +20, 0% ujemna); build + smoke UCI OK.
 - A/B 100 gier paired movetime 80ms max-plies 160 book books/nimbus_book.txt, SPRT H0 0 / H1 +5: A (champion) 13W-18L-69D = 47.5% (B/nowy 52.5%, ok. +17 Elo), llr **-0.27** (brak decyzji SPRT, progi ±2.94; progiem ticka llr <= -0.2 -> PROMOTE).
 - Judge: PROMOTE. Champion -> nimbus-v4.1 (eval: attack terms only for side to move). Nowy champion zostal zbudowany (UCI nadal raportuje 'Nimbus v4.0' - nie ruszalismy uci.cpp).
+
+## 2026-12-31 (tick, cloud team, cykl 8, mini)
+- Narada 7 wypowiedzi, wybrany `tt-eval-reuse`: static eval jest funkcja samej pozycji, wiec w negamax bralismy `tte.eval` z TT zamiast liczyc `evaluate()` (zapis surowej eval bez corrHist, qsearch w szachu zapisuje sentinel -32768). Benchmark: eval to ~50% czasu wezla (2.0M vs 4.15M nps z eval=0).
+- Weryfikacja 1:1: depth 14 na 5 pozycjach - identyczne score, nodes i bestmove; wall time 69->63, 63->58, 85->82, 301->277, 64->64 ms (+5..8% nps).
+- A/B 50 gier paired movetime 80ms max-plies 160, SPRT H0 0 / H1 +5: A (nimbus-v4.1) 8W-8L-34D = 50.0%, llr -0.02 -> REJECT (prog llr <= -0.2 nie spelniony). Kod cofniety; champion pozostaje nimbus-v4.1.
