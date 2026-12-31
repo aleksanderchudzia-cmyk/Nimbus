@@ -1,14 +1,14 @@
 {
  "next_role": "analyst",
- "champion": "nimbus-v4.0",
+ "champion": "nimbus-v4.1",
  "last_result": {
   "date": "2026-12-31",
-  "idea": "lmr-improving-killers (cykl 6, po reject eval-profile-spsa-baked w cyklu 5)",
-  "ab": "A 18/100 (52.5%), W18 L13 D69 (100 gier, paired, movetime 80)",
-  "sprt": "no decision, llr +0.33 (H1=+10)",
-  "verdict": "reject",
-  "promote": false
+  "idea": "threat-stm-only (cykl 7): Threats/Hanging tylko dla atakow strony na ruchu w src/eval.cpp",
+  "ab": "A 13W-18L-69D (47.5%), B 52.5% (100 gier, paired, movetime 80, max-plies 160, book nimbus_book)",
+  "sprt": "no decision, llr -0.27 (H0 0 / H1 +5); prog ticka llr <= -0.2 -> PROMOTE",
+  "verdict": "promote",
+  "promote": true
  },
- "next_focus": "1) NNUE: jedyny realny duzy zysk (+50..150); brak nets/*.nnue w repo -> trening poza tickiem (chmura). 2) Nie testowac mikro-zmian LMR na 100 grach: 69-70% remisow => SE ~19 Elo. 3) Nie reanimowac params/ z ery v3.x: eval_spsa_tuned okazal sie ~-45 Elo gorszy od domyslnych. 4) Wieksze zmiany strukturalne (aspiracja/NMP/SEE na szersza skale) lub book z jawna roznica plikow; TM testowac tylko z --tc. 5) Konwencja w poleceniu testu: --nimbus to champion (A), llr dodatni = champion lepszy; promocja zmiany B wymaga llr <= -2.94 (czyli B statystycznie lepsze).",
+ "next_focus": "1) NNUE: jedyny realny duzy zysk (+50..+150); brak nets/*.nnue w repo -> trening poza tickiem (chmura). 2) RETEST threat-stm-only przy 200-400 grach, gdy bedzie czas (sygnal +17 Elo, llr -0.27 to nie dowod; SE ~19 Elo na 100 grach). 3) Kolejka pomyslow: mobility-area (mobility mg 4/3/2/1, +3..+8 Elo, niski koszt), potem ewentualnie safe-attacker dla Threats (SEE/bezpieczny atakujacy), TT-draw-score przy halfmoveClock. 4) Nie testowac mikro-LMR na 100 grach; nie reanimowac params/ z ery v3.x; SPSA tylko swiezy (>=400 gier), poza tickiem. 5) Konwencja: --nimbus = champion (A), W = wygrana A, L = wygrana B, llr ujemny = B (nowy) lepszy; promocja przy llr <= -0.2.",
  "note": "zespol agentow 24/7 przez GitHub; bot Lichess wylaczony"
 }

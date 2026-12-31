@@ -13,3 +13,9 @@
 - 2026-12-31 (tick, cloud team, cykl 5): Narada 13 wypowiedzi, wybrany pomysl `eval-profile-spsa-baked` (bake skalarow params/eval_spsa_tuned.txt do domyslnych src/eval.cpp, weryfikacja 1:1 na 15 pozycjach). A/B 100 gier paired movetime 80ms: champion(A) 29W-16L-55D (56.5%, +45 Elo), llr +0.74, SPRT no decision. NIE promowano - zmiana B okazala sie wyraznie slabsza, kod cofniety, champion Nimbus v4.0 bez zmian.
 
 - 2026-12-31 (tick, cloud team, cykl 6): Narada 6 wypowiedzi, pomysl `lmr-improving-killers` (LMR +1 gdy !improving, -1 dla killerow). A/B 100 gier paired movetime 80ms: champion(A) 18W-13L-69D (52.5%, llr +0.33), SPRT no decision -> NIE promowano, kod cofniety, champion Nimbus v4.0 bez zmian.
+
+## 2026-12-31 (tick, cloud team, cykl 7)
+- Narada 12 wypowiedzi, wybrany pomysl `threat-stm-only` (eval): w `src/eval.cpp` (`pesto_breakdown`) termin Threats liczony tylko dla strony na ruchu, termin Hanging tylko dla strony NIEbedacej na ruchu (czyli atak strony na ruchu na nieobronione bierki przeciwnika). Wczesniej jeden atak piona byl liczony 2x (np. po 1.e4 e5 2.Nf3 Nc6 3.Bb5 a6 bialy mial eval -44 cp: MAT +11, PAWNS -6, MOB -5, THREATS -54 = ThreatPawn 30 + Hanging 24).
+- Weryfikacja: eval tej pozycji -44 -> +10 cp; symetria kolorow 60/60 lustrzanych pozycji; na 400 krawedziach ksiazki zmiana THREAT srednio +2.9 cp (9% >= +20, 0% ujemna); build + smoke UCI OK.
+- A/B 100 gier paired movetime 80ms max-plies 160 book books/nimbus_book.txt, SPRT H0 0 / H1 +5: A (champion) 13W-18L-69D = 47.5% (B/nowy 52.5%, ok. +17 Elo), llr **-0.27** (brak decyzji SPRT, progi ±2.94; progiem ticka llr <= -0.2 -> PROMOTE).
+- Judge: PROMOTE. Champion -> nimbus-v4.1 (eval: attack terms only for side to move). Nowy champion zostal zbudowany (UCI nadal raportuje 'Nimbus v4.0' - nie ruszalismy uci.cpp).

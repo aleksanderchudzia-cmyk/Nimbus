@@ -476,25 +476,31 @@ static void pesto_breakdown(const Position& pos, EvalBreakdown& out) {
         }
 #endif
 
-        // Threats: pawn attacks on enemy pieces, minors on heavy pieces
-        Bitboard theirPieces =
-            pos.pieces(~c) & ~pos.pieces(~c, KING) & ~pos.pieces(~c, PAWN);
-        int pawnThreats = popcount(pawnAtt & theirPieces);
-        Bitboard heavy = pos.pieces(~c, ROOK) | pos.pieces(~c, QUEEN);
-        Bitboard minorAtt = 0;
-        Bitboard nb = pos.pieces(c, KNIGHT) | pos.pieces(c, BISHOP);
-        while (nb) {
-            Square s = pop_lsb(nb);
-            minorAtt |= att[s];
+        // Attack-based terms are scored only for the side that moves next: only
+        // it can exploit them immediately. A threat made by the side that just
+        // moved can be answered, so counting it for both colours double-
+        // penalises normal developing moves.
+        if (c == pos.sideToMove) {
+            // Threats: pawn attacks on enemy pieces, minors on heavy pieces
+            Bitboard theirPieces =
+                pos.pieces(~c) & ~pos.pieces(~c, KING) & ~pos.pieces(~c, PAWN);
+            int pawnThreats = popcount(pawnAtt & theirPieces);
+            Bitboard heavy = pos.pieces(~c, ROOK) | pos.pieces(~c, QUEEN);
+            Bitboard minorAtt = 0;
+            Bitboard nb = pos.pieces(c, KNIGHT) | pos.pieces(c, BISHOP);
+            while (nb) {
+                Square s = pop_lsb(nb);
+                minorAtt |= att[s];
+            }
+            int minorThreats = popcount(minorAtt & heavy);
+            add(TERM_THREATS, c,
+                pawnThreats * ThreatPawnMg + minorThreats * ThreatMinorMg,
+                pawnThreats * ThreatPawnEg + minorThreats * ThreatMinorEg);
         }
-        int minorThreats = popcount(minorAtt & heavy);
-        add(TERM_THREATS, c,
-            pawnThreats * ThreatPawnMg + minorThreats * ThreatMinorMg,
-            pawnThreats * ThreatPawnEg + minorThreats * ThreatMinorEg);
 
-        // Hanging pieces: our non-pawn material attacked by the enemy and
-        // defended by nothing.
-        {
+        // Hanging pieces: the opponent's non-pawn material attacked by us and
+        // defended by nothing - the side to move can win it right away.
+        if (c != pos.sideToMove) {
             Bitboard defended = pawnAtt | attacks_bb(KING, pos.king_sq(c), occ);
             Bitboard mine = pos.pieces(c, KNIGHT) | pos.pieces(c, BISHOP) |
                             pos.pieces(c, ROOK) | pos.pieces(c, QUEEN);
