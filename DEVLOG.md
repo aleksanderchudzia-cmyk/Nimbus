@@ -31,3 +31,8 @@
 - Odrzucone w naradzie: `safe-pawn-threats` (0.015 zdarzenia/pozycje w otwarciu — ponizej szumu), `qsearch-checks` (ryzyko spadku nps 30-50%, niezmierzalne na 100 grach). NNUE nadal poza tickiem (brak .nnue w repo).
 - A/B 100 gier paired movetime 80ms max-plies 160 book books/nimbus_book.txt, SPRT H0 0 / H1 +5: A (champion nimbus-v4.1) 16W-24L-60D = 46.0%, B 54.0% (ok. +28 Elo), llr **-0.31** (brak decyzji SPRT, progi ±2.94; progiem ticka llr <= -0.2 -> PROMOTE).
 - Judge: PROMOTE. Champion -> nimbus-v4.2. Uwaga: UCI nadal raportuje 'Nimbus v4.0' (nie ruszalismy uci.cpp).
+
+## 2026-12-31 (tick, cloud team, cykl 10, mini)
+- Narada 6 wypowiedzi, proby: `capture-history` (capHist[attacker][to][victim] dla bic SEE>=0 w ordering) vs `king-attack pawns` (eval) vs retest mobility-area; wybrany capHist 5/5 (2 warunkowe, SEE>=0).
+- Weryfikacja depth 14 (OwnBook=false, 5 pozycji, champion nimbus-v4.2 vs B): suma nodes -8.1% (1992772 -> 1831168), ale 3/5 pozycji wiecej nodes, Kiwipete inny bestmove (e2a6 -> d5e6), score 46->63, 30->29, 81->88, -166->-130, 74->81.
+- A/B 50 gier paired movetime 80ms max-plies 160 book books/nimbus_book.txt, SPRT 0->5: A (nimbus-v4.2) 15W-7L-28D = 58.0%, B 42.0%, llr **+0.25** -> REJECT (prog llr <= -0.2 nie spelniony). Kod cofniety; champion pozostaje nimbus-v4.2.
