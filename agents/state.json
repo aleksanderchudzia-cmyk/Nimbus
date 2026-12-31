@@ -1,14 +1,14 @@
 {
  "next_role": "analyst",
- "champion": "nimbus-v4.1",
+ "champion": "nimbus-v4.2",
  "last_result": {
   "date": "2026-12-31",
-  "idea": "K1 threat-stm-only (cykl 7) PROMOTED; K4 tt-eval-reuse (cykl 8) REJECTED",
-  "ab": "cykl 7: A 13W-18L-69D (47.5%), B 52.5% (100 gier, paired, movetime 80, max-plies 160); cykl 8: A 8W-8L-34D (50.0%) (50 gier)",
-  "sprt": "cykl 7: no decision, llr -0.27 -> PROMOTE (prog llr <= -0.2); cykl 8: llr -0.02 -> REJECT",
+  "idea": "K1 mobility-area (cykl 9) PROMOTED",
+  "ab": "cykl 9: A 16W-24L-60D (46.0%), B 54.0% (100 gier, paired, movetime 80, max-plies 160)",
+  "sprt": "cykl 9: no decision, llr -0.31 -> PROMOTE (prog llr <= -0.2)",
   "verdict": "promote",
   "promote": true
  },
- "next_focus": "1) NNUE: jedyny realny duzy zysk (+50..+150); brak nets/*.nnue w repo -> trening poza tickiem (chmura). 2) RETEST threat-stm-only (K1, champion nimbus-v4.1) przy 200-400 grach (sygnal +17 Elo, llr -0.27 na 100 grach = nie dowod). 3) Kolejka: K4 tt-eval-reuse (poprawny 1:1, +5..8% nps, na 50 grach llr -0.02 = niemierzalny; wracac przy wiekszej liczbie gier lub w paczce), K5 mobility-area, K6 safe-attacker w Threats. 4) Nie testowac mikro-LMR ani speedupow <10% nps na 50-100 grach (SE 19-27 Elo); nie reanimowac params/ z ery v3.x; SPSA tylko swiezy (>=400 gier), poza tickiem. 5) Konwencja: --nimbus = champion (A), 'W' = wygrana A, 'L' = wygrana B, llr ujemny = B (nowy) lepszy; promocja przy llr <= -0.2. Champion: nimbus-v4.1 = Nimbus v4.0 + eval: Threats tylko dla stm, Hanging tylko dla nie-stm.",
+ "next_focus": "1) NNUE: jedyny realny duzy zysk (+50..+150); brak nets/*.nnue w repo -> trening poza tickiem. 2) RETEST mobility-area (nimbus-v4.2) i threat-stm-only (nimbus-v4.1) przy 250-400 grach (na 100 grach llr -0.31/-0.27 = sygnal, nie dowod). 3) Kolejka: capture-history (capHist dla kolejnosci bic w negamax), K5 safe-pawn-threats (0.015 zdarzenia/poz w otwarciu -> maly), K4 tt-eval-reuse (1:1 poprawny, +5..8% nps, na 50 grach llr -0.02; wracac tylko w paczce/większym tescie). 4) Nie testowac mikro-LMR ani qsearch-checks (nps) na 50-100 grach (SE 19-27 Elo); nie reanimowac params/ z ery v3.x; SPSA tylko swiezy (>=400 gier), poza tickiem. 5) Konwencja: --nimbus = champion (A), 'W' = wygrana A, 'L' = wygrana B, llr ujemny = B (nowy) lepszy; promocja przy llr <= -0.2. Champion: nimbus-v4.2 = nimbus-v4.1 (Threats/Hanging tylko stm) + mobility-area.",
  "note": "zespol agentow 24/7 przez GitHub; bot Lichess wylaczony"
 }

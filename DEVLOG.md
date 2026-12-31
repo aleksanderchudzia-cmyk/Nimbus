@@ -24,3 +24,10 @@
 - Narada 7 wypowiedzi, wybrany `tt-eval-reuse`: static eval jest funkcja samej pozycji, wiec w negamax bralismy `tte.eval` z TT zamiast liczyc `evaluate()` (zapis surowej eval bez corrHist, qsearch w szachu zapisuje sentinel -32768). Benchmark: eval to ~50% czasu wezla (2.0M vs 4.15M nps z eval=0).
 - Weryfikacja 1:1: depth 14 na 5 pozycjach - identyczne score, nodes i bestmove; wall time 69->63, 63->58, 85->82, 301->277, 64->64 ms (+5..8% nps).
 - A/B 50 gier paired movetime 80ms max-plies 160, SPRT H0 0 / H1 +5: A (nimbus-v4.1) 8W-8L-34D = 50.0%, llr -0.02 -> REJECT (prog llr <= -0.2 nie spelniony). Kod cofniety; champion pozostaje nimbus-v4.1.
+
+## 2026-12-31 (tick, cloud team, cykl 9)
+- Narada 13 wypowiedzi, wybrany pomysl `mobility-area` (eval): w `src/eval.cpp` (`pesto_breakdown`) mobilnosc figur N/B/R/Q liczona jako `popcount(att[s] & ~ownPieces & ~enemyPawnAtt)` — pola atakowane przez piony przeciwnika nie sa mobilnoscia (standardowa "mobility area").
+- Dane (Analyst, 600 pozycji z books/nimbus_book.txt): srednia suma MOBILITY stm w mg = 60.6 cp, z czego 11.9 cp (20%) to pola bite przez piony przeciwnika; zmiana dotyka 94.8% pozycji (|Δ| 6.94 cp), srednio -1.33 cp dla stm. Weryfikacja: startpos 10->10 cp, Ruy po 3...a6 10->3 cp (MOBILITY -5->-12), symetria kolorow 58/58.
+- Odrzucone w naradzie: `safe-pawn-threats` (0.015 zdarzenia/pozycje w otwarciu — ponizej szumu), `qsearch-checks` (ryzyko spadku nps 30-50%, niezmierzalne na 100 grach). NNUE nadal poza tickiem (brak .nnue w repo).
+- A/B 100 gier paired movetime 80ms max-plies 160 book books/nimbus_book.txt, SPRT H0 0 / H1 +5: A (champion nimbus-v4.1) 16W-24L-60D = 46.0%, B 54.0% (ok. +28 Elo), llr **-0.31** (brak decyzji SPRT, progi ±2.94; progiem ticka llr <= -0.2 -> PROMOTE).
+- Judge: PROMOTE. Champion -> nimbus-v4.2. Uwaga: UCI nadal raportuje 'Nimbus v4.0' (nie ruszalismy uci.cpp).

@@ -394,13 +394,22 @@ static void pesto_breakdown(const Position& pos, EvalBreakdown& out) {
             }
         }
 
-        // Mobility
+        // Squares controlled by enemy pawns: a piece standing on (or moving to)
+        // one of them can be chased away, so they do not count as mobility.
+        Bitboard enemyPawnAtt = 0;
+        {
+            Bitboard ep = enemyPawns;
+            while (ep)
+                enemyPawnAtt |= PawnAttacks[~c][pop_lsb(ep)];
+        }
+
+        // Mobility (mobility area: own pieces and enemy pawn attacks excluded)
         const Bitboard ownPieces = pos.pieces(c);
         for (int pt = KNIGHT; pt <= QUEEN; pt++) {
             Bitboard bb = pos.pieces(c, PieceType(pt));
             while (bb) {
                 Square s = pop_lsb(bb);
-                int m = popcount(att[s] & ~ownPieces);
+                int m = popcount(att[s] & ~ownPieces & ~enemyPawnAtt);
                 add(TERM_MOBILITY, c, m * MobilityMg[pt], m * MobilityEg[pt]);
             }
         }
@@ -424,11 +433,6 @@ static void pesto_breakdown(const Position& pos, EvalBreakdown& out) {
 
 #ifndef NIMBUS_NO_EVAL_PKG
         {
-            Bitboard enemyPawnAtt = 0;
-            Bitboard ep = enemyPawns;
-            while (ep)
-                enemyPawnAtt |= PawnAttacks[~c][pop_lsb(ep)];
-
             // Outposts: minor on a square enemy pawns can never hit, backed by
             // one of our pawns. Deeper outposts are worth more.
             for (int pt : {KNIGHT, BISHOP}) {
