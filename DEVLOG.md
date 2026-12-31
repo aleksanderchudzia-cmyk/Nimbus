@@ -46,3 +46,9 @@
 - Dane (Analyst): w `src/eval.cpp` blok Hanging liczy tylko N/B/R/Q - wolny pion nie jest liczony wcale. 400 pozycji ksiazki: wolny pion bity nasza figura 3.0%, luzne figury 1.0%. 221 pozycji poza ksiazka (self-play, ply>=16): wolny pion 14.5% vs luzne figury 4.5% (3.2x czesciej). Zmiana: `int np = popcount(pos.pieces(c, PAWN) & attackedByFoes & ~defended)` -> -np*16 mg / -12 eg (ataki N/B/R/Q, bez tensji pioniowej).
 - Weryfikacja: build + smoke OK, startpos 10->10 cp, 1.e4 e5 2.Nf3 d5: THREATS 0 -> +16 (pion e5), symetria 60/60, 300 pozycji ksiazki: zmiana w 4.7% pozycji, srednio +0.75 cp.
 - A/B 50 gier paired movetime 60ms max-plies 160 book books/nimbus_book.txt, SPRT 0->5: A (nimbus-v4.2) 9W-9L-32D = 50.0%, B 50.0%, llr **-0.01** -> REJECT (prog llr <= -0.2 nie spelniony). Kod cofniety; champion pozostaje nimbus-v4.2.
+
+## 2026-12-31 (tick, cloud team, cykl 13, mini, ostatni)
+- Narada 6 wypowiedzi, wybrany `qsearch-delta`: w `Search::quiesce` (bezszachowe bicia) delta pruning `stand + PieceValue[victim] + 200 <= alpha -> skip` przed SEE.
+- Bench depth 12 (5 pozycji, OwnBook=false): nodes 728482 -> 644557 (-11.5%), czas 367 -> 317 ms (-14%), bestmove identyczne 5/5; Kiwipete score -163 -> -124 (przyciete beznadziejne bicia).
+- A/B 50 gier paired movetime 60ms max-plies 160 book books/nimbus_book.txt, SPRT 0->5: A (nimbus-v4.2) 7W-9L-34D = 48.0%, B 52.0%, llr **-0.11** -> REJECT (prog llr <= -0.2 nie spelniony). Kod cofniety; champion pozostaje nimbus-v4.2.
+- Podsumowanie ostatniego ticka dnia: 2 mini-cykle (hanging-pawns llr -0.01, qsearch-delta llr -0.11), oba REJECT; czas 50 gier movetime 60 ~ 4 min.

@@ -3,12 +3,12 @@
  "champion": "nimbus-v4.2",
  "last_result": {
   "date": "2026-12-31",
-  "idea": "cykl 12 hanging-pawns REJECTED (50 gier, llr -0.01)",
-  "ab": "cykl 12: A 9W-9L-32D (50.0%), B 50.0%, llr -0.01 (50 gier movetime 60)",
-  "sprt": "cykl 12: llr -0.01 -> REJECT",
-  "verdict": "reject",
+  "idea": "cykl 12 hanging-pawns REJECTED (llr -0.01); cykl 13 qsearch-delta REJECTED (llr -0.11); champion nimbus-v4.2",
+  "ab": "cykl 12: A 9W-9L-32D (50.0%), llr -0.01; cykl 13: A 7W-9L-34D (48.0%), B 52.0%, llr -0.11 (po 50 gier movetime 60)",
+  "sprt": "cykl 12: llr -0.01; cykl 13: llr -0.11 -> oba REJECT",
+  "verdict": "reject (2 mini-cykle)",
   "promote": false
  },
- "next_focus": "1) NNUE: jedyny realny duzy zysk (+50..+150); brak nets/*.nnue w repo -> trening poza tickiem (datagen pracuje). 2) Test 50 gier movetime 60 (ostatni tick) ma SE ~27 Elo i nie rozdzieli zmian <3 cp: hanging-pawns (llr -0.01) i king-attack-pawns (llr -0.11) to kandydaci do RE-TESTU przy 300+ grach, nie do odrzucenia na zawsze. 3) Do re-testu przy 300+ grach: qsearch-delta (nps), tt-eval-reuse (+5..8% nps). 4) Nie promowac na 50 grach zmian o efekcie <3 cp. 5) Konwencja: --nimbus = champion (A), 'W' = wygrana A, 'L' = wygrana B, llr ujemny = B (nowy) lepszy; promocja przy llr <= -0.2. Champion: nimbus-v4.2 = Threats/Hanging tylko stm + mobility-area.",
+ "next_focus": "1) NNUE: jedyny realny duzy zysk (+50..+150); brak nets/*.nnue w repo -> trening poza tickiem (datagen pracuje). 2) Ostatni tick dnia: 2 mini-cykle, oba REJECT na 50 grach movetime 60 (SE ~27 Elo): hanging-pawns llr -0.01, qsearch-delta llr -0.11 (bench: nodes -11.5%, czas -14%, bestmove 5/5). 3) Kolejka re-testow przy 300+ grach (przy 50-100 grach nie rozstrzygamy zmian <5 Elo): qsearch-delta, hanging-pawns, tt-eval-reuse, mobility-area, threat-stm-only. 4) Nie testowac ponownie na 50-100 grach: orderingu bic (capHist +0.25), king-attack-pawns (no-op 0.3%), lmr-improving-killers (+0.33), king-attack-pawns, bake SPSA (duzo gorszy). 5) Konwencja: --nimbus = champion (A), 'W' = wygrana A, 'L' = wygrana B, llr ujemny = B (nowy) lepszy; promocja przy llr <= -0.2. Champion: nimbus-v4.2 = Threats/Hanging tylko stm + mobility-area.",
  "note": "zespol agentow 24/7 przez GitHub; bot Lichess wylaczony"
 }
