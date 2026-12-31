@@ -9,6 +9,6 @@
   "verdict": "reject",
   "promote": false
  },
- "next_focus": "Brak promocji w 4 cyklach (wszystko w granicach szumu ~47-48%). Kandydaci na kolejny tick: (1) test wielkosci okna aspiracji / glębsze LMR z weryfikacja, (2) retune eval params (eval_spsa_tuned) z pelnym A/B 100+ gier, (3) przeniesienie siatki NNUE na engine (poza tickiem). Rozwazyc wieksza liczbe gier (>=200) dla odroznienia malych zmian.",
+ "next_focus": "PRIORYTET na realny zysk (nie mikro-zmiany): 1) TREning NNUE i UseNNUE (najwiekszy zysk; poza tickiem, dane z chmury), 2) SPSA tuning parametrow search/eval (tools/spsa.py run --tune search/eval --iters 10 --games 100) - moze +10-30 Elo, 3) ksiazka otwarci: przebudowa/trim (make_book.py, trim_book_white_e4.py) i test z TC 3+0/10+0, 4) time management / Move Overhead pod Lichess blitz/bullet, 5) wieksze zmiany strukturalne w search (aspiracja, LMR, NMP) testowane SPRT na >=100 grach. Unikac zmian dajacych <3 Elo przy 50 grach (szum).",
  "note": "zespol agentow 24/7 przez GitHub; bot Lichess wylaczony"
 }
