@@ -5,7 +5,7 @@ ENV DEBIAN_FRONTEND=noninteractive \
     PYTHONUNBUFFERED=1
 
 RUN apt-get update && apt-get install -y --no-install-recommends \
-    ca-certificates git g++ make python3 python3-pip python3-numpy stockfish curl procps gzip \
+    ca-certificates git g++ make python3 python3-pip python3-numpy stockfish curl procps gzip zip \
  && rm -rf /var/lib/apt/lists/* \
  && ln -sf /usr/games/stockfish /usr/local/bin/stockfish
 
